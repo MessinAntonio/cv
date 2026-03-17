@@ -24,6 +24,9 @@
  
 \documentclass{resume} % Use the custom resume.cls style 
 
+\usepackage[italian]{babel}
+\usepackage{datetime2}
+
 \newcommand{\ignore}[1]{}
 \usepackage{xcolor}
 \pagecolor[rgb]{0,0,0}
@@ -41,5 +44,10 @@
 \input{sections/competenze}
 \input{sections/ruoli}
 \input{sections/outreach}
+
+\begin{center}
+\vspace{0.5cm}
+{\small \textit{Documento aggiornato al \today}}
+\end{center}
 
 \end{document}
