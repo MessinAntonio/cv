@@ -1,3 +1,6 @@
+examples/
+attachment/
+
 *.aux
 *.fdb_latexmk
 *.fls
