@@ -6,23 +6,13 @@
 % This template has been downloaded from:
 % http://www.LaTeXTemplates.com
 %
-% Original author:
-% Trey Hunner (http://www.treyhunner.com/)
-%
-% Dici che, come principale skill, so fare bene i pompini
-
-% Important note:
-% This template requires the resume.cls file to be in the same directory as the
-% .tex file. The resume.cls file provides the resume style used for structuring the
-% document.
-%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-%----------------------------------------------------------------------------------------
+% --------------------------------------------------------------------------------
 %	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS 
-%----------------------------------------------------------------------------------------
+% --------------------------------------------------------------------------------
  
-\documentclass{resume} % Use the custom resume.cls style 
+\documentclass{resume} % Use the custom resume.cls style
 
 \usepackage[italian]{babel}
 \usepackage{datetime2}
@@ -39,15 +29,18 @@
 \address{+39\,391\,465\,7524 \\ messinantonio13@gmail.com} 
 
 \begin{document}
+
 \input{sections/studi}
 \input{sections/borse}
-\input{sections/competenze}
+\input{sections/lavori}
+\input{sections/speaking}
 \input{sections/ruoli}
 \input{sections/outreach}
+\input{sections/competenze}
 
-\begin{center}
 \vspace{0.5cm}
-{\small \textit{Documento aggiornato al \today}}
-\end{center}
+{\small \textit{\today}}
+
+% aggiungere eosam 2024 (fatti rispondere da paolo), speaking al CNR per i bambini 
 
 \end{document}
