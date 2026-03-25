@@ -1,28 +1,43 @@
 % --------------------------------------------------------------------------------
 %   Education SECTION
 % --------------------------------------------------------------------------------
-\begin{rSection}{Titoli di Studio}
 
-% ------- LAUREA TRIENNALE -------
-\begin{rSubsection}{Laurea Triennale in Fisica}{Settembre 2020 - Dicembre 2025}{Università degli Studi di Napoli Federico II}{Voto 107/110}
+\ifthenelse{\equal{\lang}{it}}{
+% ---- Italiano ----
+\begin{rSection}{Educazione}
+    % ------- LAUREA TRIENNALE -------
+    \begin{rSubsection}{Laurea Triennale in Fisica}                     % Degree obtained
+                       {Settembre 2020 - Dicembre 2025}                 % Study period (start–end)
+                       {Università degli Studi di Napoli Federico II}   % Institution awarding the degree
+                       {Voto 107/110}                                   % Final grade
+        Titolo della tesi: "\textit{Test e validazione schede Main Board per Hyper-Kamiokande}". Relatori: Prof.essa Gianfranca De Rosa, Dott. Alessandro Di Nola.
 
-Titolo della tesi: "\textit{Test e validazione schede Main Board per Hyper-Kamiokande}". Relatori: prof.essa Gianfranca De Rosa, dott. Alessandro Di Nola.
+        Obiettivo del mio lavoro di tesi è stato lo sviluppo del sistema di test automatico e la definizione dei limiti di accettazione per le schede Main Board dei moduli multi-PMT (mPMT) del rivelatore.
+        
+        Un mPMT integra 19 fotomoltiplicatori da 3", ciascuno con la propria scheda di alta tensione e elettronica di front-end dedicata e gestione centralizzata tramite una Main Board basata su Zynq SoC e SAMA5D27.
 
-Obiettivo di questo lavoro di tesi è stato sviluppare i sistemi di test automatico delle schede Main Board dei moduli multi-pmt (mPMT), ed in particolare la determinazione dei limiti sui parametri di accettazione delle schede. 
+        Il lavoro si è concentrato sull'implementazione e validazione della procedura di test automatica, articolata in quattro fasi: identificazione della scheda tramite RFID, test ohmici e di continuità con verifica delle alimentazioni, programmazione dei dispositivi Zynq e SAMA5D27, e test funzionale della catena di acquisizione tramite schede TestMainFeb che emulano i segnali PMT, producendo impulsi corrispondenti a 22 fotoelettroni.
 
-Un mPMT è un insieme di 19 fotomoltiplicatori da 3" di diametro incapsulati in un recipiente impermeabile. Ognuno dei 19 PMT è dotato di una propria scheda di alta tensione, gestita in modo indipendente dalla relativa scheda di front-end (Front-End Board, FEB). Le connessioni tra ciascuna FEB e la scheda principale del PMT (Main Board) sono effettuate con PCB flessibili (flat cable). Sulla scheda Main Board sono presenti due CPU: uno Xilinx ZYNQ SoC, un dispositivo System-on-Chip che integra una CPU e una FPGA sullo stesso chip ed è il processore principale del rivelatore che gestisce l'acquisizione, e il microprocessore System-on-Module SAMA5D27, utilizzato come supervisor della ZYNQ. La Main Board gestisce inoltre le comunicazioni dati via Ethernet e l'alimentazione, fornita tramite Power-Over-Ethernet, necessario a generare tutte le tensioni richieste dalla FPGA e le alimentazioni specifiche dei 19 canali. 
-            
-Il mio lavoro di tesi si è inserito nello sviluppo e nella definizione del sistema di test automatico e dei limiti di accettazione per le schede. La procedura di test eseguita su ciascuna scheda è suddivisa in quattro fasi principali: identificazione del numero seriale univoco della scheda, test ohmici e di continuità, programmazione dei chip Zynq e SAMA5D27, e l'acquisizione di dati fittizi generati tramite schede di test.
-
--- \textbf{Fase 1}: La scheda viene identificata tramite un codice seriale univoco grazie a un chip RFID montato su di essa, ottenuto tramite un apposito lettore.
-
--- \textbf{Fase 2}: Si verifica l'assenza di cortocircuiti e il corretto assemblaggio dei diodi di protezione delle alimentazioni. Solo se tutte le verifiche risultano corrette si procede ad alimentare la scheda e a ripetere le misure registrando le alimentazioni prodotte dagli alimentatori. Mi sono occupato della scrittura di parte del codice per la registrazione dei valori misurati e dell'analisi di tali valori per la determinazione dei limiti sui parametri di accettazione delle schede.
-
--- \textbf{Fase 3}: Si procede con il caricamento dei sistemi operativi sulle due CPU e il firmware di acquisizione. Tali file vengono scritti sulle memorie non volatili per rendere il sistema permanentemente funzionante. In particolare viene prima caricato il sistema operativo su SAMA5D27, il quale sarà poi incaricato di programma la Zynq.
-
--- \textbf{Fase 4}: Si procede con il verificare il corretto funzionamento della catena di acquisizione dei 19 canali. Per fare ciò sono state realizzate delle schede di test chiamate TestMainFeb che emulano i segnali generati da un PMT. In particolare si controlla la corretta comunicazione tra scheda e canale, così da assicurare che sia hardware che software funzionino, e il funzionamento del sistema di protezione dagli overcurrent, che spegne automaticamente il canale interessato evitando di danneggiare l'alimentatore principale e preservando gli altri canali. Infine si procede con la parte di acquisizione, durante la quale vengono generati sia gli impulsi sia i segnali di piedistallo. Il piedistallo rappresenta il segnale ricevuto quando non c'è carica sul PMT, mentre gli impulsi corrispondono ai segnali generati da un PMT illuminato con un segnale luminoso di 22 fotoelettroni. I dati prodotti sono stati salvati in un file ROOT.
-
-Ho sviluppato l'algoritmo di analisi di questi dati, che automaticamente trova il valore medio e la deviazione standard dei due segnali. Per il piedistallo oltre che determinare i parametri della distribuzione attraverso il calcolo analitico, è stato deciso di eseguire un fit gaussiano per renderle ininfluenti eventuali outlier presenti. Infine per ogni test eseguito viene generato un file di report in formato JSON contenente tutte le informazioni ricavate dall'analisi che ho eseguito. Tale analisi è stata integrata nel flusso di test automatico in modo da poter essere eseguita velocemente per tutte le schede e validata tramite l'analisi dei dati del primo lotto di schede prodotte. Questi file di report saranno poi caricati nel database dell'esperimento per le future calibrazioni durante le operazioni di presa dati dell'esperimento.
-
-\end{rSubsection} 
+        Ho contribuito allo sviluppo del software per la registrazione delle misure elettriche e per l'analisi dei dati acquisiti, definendo i parametri di accettazione attraverso lo studio delle tensioni misurate e dei segnali di piedistallo e degli impulsi. I risultati dell'analisi sono stati integrati nel flusso automatico di test con generazione di report in formato JSON, successivamente utilizzati per la validazione delle schede e destinati al database dell'esperimento per le future fasi di calibrazione.
+    \end{rSubsection} 
 \end{rSection} 
+}{
+% ---- English ----
+\begin{rSection}{Education}
+    % ------- Bachelor Degree -------
+    \begin{rSubsection}{Bachelor Degree in Physics}                     % Degree obtained
+                       {September 2020 - December 2025}                 % Study period (start–end)
+                       {Università degli Studi di Napoli Federico II}   % Institution awarding the degree
+                       {Grade 107/110}                                  % Final grade
+        Thesis title: "\textit{Test and Validation of Main Board PCBs for Hyper-Kamiokande}". Supervisors: Prof. Gianfranca De Rosa, Dr. Alessandro Di Nola.
+
+        The goal of my thesis was to develop the automated test system and define the acceptance limits for the Main Board PCBs of the multi-PMT (mPMT) modules of the detector.
+        
+        An mPMT integrates 19 3" photomultiplier tubes, each with its own high-voltage board and dedicated front-end electronics, with centralized management via a Main Board based on a Zynq SoC and SAMA5D27.
+
+        The work focused on the implementation and validation of the automated test procedure, structured in four phases: board identification via RFID, ohmic and continuity tests with power supply verification, programming of the Zynq and SAMA5D27 devices, and functional testing of the acquisition chain using TestMainFeb boards that emulate PMT signals, producing pulses corresponding to 22 photoelectrons.
+
+        I contributed to the development of the software for recording electrical measurements and for analyzing the acquired data, defining the acceptance parameters through the study of the measured voltages and of the pedestal and pulse signals. The analysis results were integrated into the automated test workflow with generation of JSON reports, subsequently used for board validation and intended for the experiment's database for future calibration phases.
+    \end{rSubsection}
+\end{rSection}
+}

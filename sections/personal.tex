@@ -1,13 +1,23 @@
 % --------------------------------------------------------------------------------
 %   Personal Information SECTION 
 % --------------------------------------------------------------------------------
+
+\ifthenelse{\equal{\lang}{it}}{
+% ---- Italiano ----
 \begin{rSection}{Informazioni Personali}
-
-\textbf{Nascita}: Napoli, 13 Settembre 2000                             \\
-\textbf{Stato Civile}: Fidanzato con Rossana                            \\
-\textbf{Residenza}: Via Colonne, 87, 80014 Giugliano in Campania (NA)   \\
-\textbf{Telefono}: +39\,391\,465\,7524                                  \\
-\textbf{Email}: messinantonio13@gmail.com                               \\
-\textbf{GitHub}: https://github.com/MessinAntonio                       
-
+    \textbf{Nascita}: Napoli, 13 Settembre 2000                             \\
+    \textbf{Residenza}: Via Colonne, 87, 80014 Giugliano in Campania (NA)   \\
+    \textbf{Telefono}: +39\,391\,465\,7524                                  \\
+    \textbf{Email}: messinantonio13@gmail.com                               \\
+    \textbf{GitHub}: https://github.com/MessinAntonio                       
 \end{rSection}
+}{
+% ---- English ----
+\begin{rSection}{Personal Information}
+    \textbf{Date of Birth}: 13 September 2000, Naples, Italy                    \\
+    \textbf{Address}: Via Colonne 87, 80014 Giugliano in Campania (NA), Italy   \\
+    \textbf{Phone}: +39\,391\,465\,7524                                         \\
+    \textbf{Email}: messinantonio13@gmail.com                                   \\
+    \textbf{GitHub}: https://github.com/MessinAntonio                       
+\end{rSection}
+}

@@ -1,6 +1,7 @@
 examples/
 attachment/
 
+*.sh
 *.aux
 *.fdb_latexmk
 *.fls

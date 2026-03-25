@@ -1,0 +1,66 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Medium Length Professional CV
+% LaTeX Template
+% Version 2.0 (8/5/13)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% --------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS 
+% --------------------------------------------------------------------------------
+ 
+\documentclass{resume}                                                  % Use the custom resume.cls style
+\usepackage[left=0.5in,top=0.6in,right=0.5in,bottom=1.0in]{geometry}    % Document margins
+\usepackage[italian]{babel}
+\usepackage{xcolor}
+\usepackage{datetime2}
+\usepackage{ifthen}
+
+% =================================== COMMAND ====================================
+\newcommand{\darkmode}{     % Per avere scritte bianche su sfondo nero
+    \pagecolor[rgb]{0,0,0}   
+    \color[rgb]{1,1,1} 
+}
+
+\newcommand{\langswitch}[2]{%
+    \ifthenelse{\equal{\lang}{it}}{#1}{#2}%
+}
+
+\darkmode
+
+% ================================== PREAMBOLO ===================================
+\ifthenelse{\equal{\lang}{it}}{
+    \name{Curriculum Vitae di Antonio Messina}
+}{
+    \name{Curriculum Vitae of Antonio Messina}
+}
+\address{
+    +39\,391\,465\,7524                 \\  % Phone Number
+    messinantonio13@gmail.com           \\  % Email
+    https://github.com/MessinAntonio        % GitHub
+}
+
+\begin{document}
+
+\input{sections/personal}
+\input{sections/studi}
+\input{sections/borse}
+\input{sections/lavori}
+\input{sections/speaking}
+\input{sections/competenze}
+\input{sections/ruoli}
+\input{sections/outreach}
+
+\ifthenelse{\equal{\lang}{it}}{
+    \def\city{Napoli}
+}{
+    \def\city{Naples}
+}
+
+\vspace{1cm}
+{\hspace{1cm}\textit{\city, \today}}
+
+\end{document}

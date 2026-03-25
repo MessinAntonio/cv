@@ -1,6 +1,9 @@
 % --------------------------------------------------------------------------------
 %   Technical Strenghts SECTION
 % --------------------------------------------------------------------------------
+
+\ifthenelse{\equal{\lang}{it}}{
+% ---- Italiano ----
 \begin{rSection}{Competenze tecniche}
     \begin{tabular}{ll}
     Linguaggi di programmazione 
@@ -29,3 +32,34 @@
         & Inglese (B2)           \\
     \end{tabular}
 \end{rSection}
+}{
+% ---- English ----
+\begin{rSection}{Technical Skills}
+    \begin{tabular}{ll}
+    Programming Languages 
+        & Python (NumPy, Pandas, Matplotlib, SciPy, PySerial) \\
+        & C                                                   \\
+        & C++                                                 \\
+        & Assembly for KCPSM6 soft processor (Xilinx FPGA)    \\
+    \\
+    Embedded Systems 
+        & Arduino (Uno R3, Uno R4, Mega 2560) \\
+        & Raspberry Pi                        \\
+        & Xilinx Artix-35T FPGA               \\
+    \\
+    Operating Systems 
+        & Linux (Ubuntu, Debian, Mint) \\
+    \\
+    Version Control
+        & Git    \\
+        & GitHub \\
+    \\ 
+    Typesetting Software
+        & \LaTeX \\
+    \\
+    Languages 
+        & Italian (native) \\
+        & English (B2)     \\
+    \end{tabular}
+\end{rSection}
+}
