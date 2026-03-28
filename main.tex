@@ -12,12 +12,17 @@
 %	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS 
 % --------------------------------------------------------------------------------
  
-\documentclass{resume}                                                  % Use the custom resume.cls style
 \usepackage[left=0.5in,top=0.6in,right=0.5in,bottom=1.0in]{geometry}    % Document margins
 \usepackage[italian]{babel}
 \usepackage{xcolor}
 \usepackage{datetime2}
 \usepackage{ifthen}
+\usepackage{tikz}
+\usepackage{booktabs}
+
+\usepackage{fontawesome5}
+\usepackage{xcolor}
+\colorlet{accent}{purple} % opzionale, colore icone
 
 % =================================== COMMAND ====================================
 \newcommand{\darkmode}{     % Per avere scritte bianche su sfondo nero
@@ -29,18 +34,36 @@
     \ifthenelse{\equal{\lang}{it}}{#1}{#2}%
 }
 
-\darkmode
+\newcommand{\cvinfo}[2]{%
+  {\color{accent}#1}\hspace{0.5em}#2
+}
+
+% \darkmode
 
 % ================================== PREAMBOLO ===================================
+% ---- Titolo ----
 \ifthenelse{\equal{\lang}{it}}{
     \name{Curriculum Vitae di Antonio Messina}
 }{
     \name{Curriculum Vitae of Antonio Messina}
 }
+
+% ---- Indirizzo ----
+\ifthenelse{\equal{\lang}{it}}{
+    \def\home{Via Colonne, 87, 80014 Giugliano in Campania (NA), Italia}
+}{
+    \def\home{Via Colonne, 87, 80014 Giugliano in Campania (NA), Italy}
+}
+
+% \address{
+%     \cvinfo{\faPhone}{+39\,391\,465\,7524}                 \\   % Phone Number
+%     \cvinfo{\faEnvelope}{messinantonio13@gmail.com}        \\   % Email
+%     \cvinfo{\faGithub}{https://github.com/MessinAntonio}        % GitHub
+% }
 \address{
-    +39\,391\,465\,7524                 \\  % Phone Number
-    messinantonio13@gmail.com           \\  % Email
-    https://github.com/MessinAntonio        % GitHub
+    \cvinfo{\faPhone}{+39\,391\,465\,7524}            \\   % Phone Number
+    \cvinfo{\faEnvelope}{messinantonio13@gmail.com}   \\   % Email
+    \cvinfo{\faHome}{\home}                              % Address
 }
 
 \begin{document}
