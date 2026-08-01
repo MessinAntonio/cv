@@ -1,20 +1,10 @@
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Medium Length Professional CV
-% LaTeX Template
-% Version 2.0 (8/5/13)
-%
-% This template has been downloaded from:
-% http://www.LaTeXTemplates.com
-%
-% TO REWRITE
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+\input{lang/\lang}
 
 % ================================================================================
 % PACKAGES AND OTHER DOCUMENT CONFIGURATIONS 
 % ================================================================================
- 
-\usepackage[left=0.5in,top=0.6in,right=0.5in,bottom=0.9in]{geometry}   % Document margins
+
+\usepackage[left=0.5in,top=0.6in,right=0.5in,bottom=0.9in]{geometry}
 \usepackage[italian]{babel}
 \usepackage{xcolor}
 \usepackage{datetime2}
@@ -22,15 +12,11 @@
 \usepackage{tikz}
 \usepackage{booktabs}
 \usepackage{fontawesome5}
+\usepackage{hyperref}
 
 % ================================================================================
 % COMMANDS
 % ================================================================================
-
-% ---- Switch between Italian and English content based on the \lang variable ----
-\newcommand{\langswitch}[2]{%
-    \ifthenelse{\equal{\lang}{it}}{#1}{#2}%
-}
 
 % ---- Display a colored icon followed by its associated value (e.g. phone, email) ----
 \newcommand{\cvinfo}[2]{%
@@ -52,26 +38,12 @@
 % PREAMBLE
 % ================================================================================
 
-% ---- Document title ----
-\ifthenelse{\equal{\lang}{it}}{
-    \name{Curriculum Vitae di Antonio Messina}   % Italian
-}{
-    \name{Curriculum Vitae of Antonio Messina}   % English
-}
-
-% ---- Home address ----
-\ifthenelse{\equal{\lang}{it}}{
-    \def\home{Via Colonne, 87, 80014 Giugliano in Campania (NA), Italia}   % Italian
-}{
-    \def\home{Via Colonne, 87, 80014 Giugliano in Campania (NA), Italy}    % English
-}
-
 % ---- Contact information block ----
 \info{
-    \cvinfo{\faEnvelope}{messinantonio13@gmail.com}            \\   % Email personale
-    \cvinfo{\faEnvelope}{antonio.messina@na.infn.it}   \\   % Email INFN
-    \cvinfo{\faGithub}{https://github.com/MessinAntonio}       \\   % GitHub Personale
-    \cvinfo{\faGithub}{https://github.com/anmessin}                 % Github INFN
+    \cvinfo{\faEnvelope}{messinantonio13@gmail.com}         \\   % Email personale
+    \cvinfo{\faEnvelope}{antonio.messina@na.infn.it}        \\   % Email INFN
+    \cvinfo{\faGithub}{https://github.com/MessinAntonio}    \\   % Github personale                                            \\   % GitHub Personale
+    \cvinfo{\faGithub}{https://github.com/anmessin}              % Github INFN
 }
 
 % ================================================================================
@@ -80,23 +52,17 @@
 
 \begin{document}
 
-% --- CV sections (each sourced from a dedicated file) ---
-\input{sections/education}      % Education
-\input{sections/scholarships}   % Scholarships/grants
-\input{sections/work}           % Work experience
-\input{sections/schools}
-\input{sections/skills}         % Skills
-\input{sections/roles}          % Roles
-\input{sections/speaking}       % Conference talks and presentations
-\input{sections/outreach}       % Outreach activity
-
-\ifthenelse{\equal{\lang}{it}}{
-    \def\city{Napoli}
-}{
-    \def\city{Naples}
-}
+% --- CV sections ---
+\input{sections/\lang/formazione}     % Titolo di studio e formazione
+\input{sections/\lang/borsedistudio}  % Borse di studio
+\input{sections/\lang/lavori}         % Esperienze lavorative
+\input{sections/\lang/scuole}         % Summer School e Scuole
+\input{sections/\lang/hard_skills}    % Competenze tecniche
+\input{sections/\lang/ruoli_ponys}    % Ruoli asssociativi
+\input{sections/\lang/speaking}       % Speaking
+\input{sections/\lang/outreach}       % Attività di divulgazione
 
 \vspace{1cm}
-{\hspace{1cm}\textit{\city, \today}}   % Signature location and date
+{\hspace{1cm}\textit{\city, \today}}  % Luogo e data di compilazione
 
 \end{document}
