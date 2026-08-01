@@ -1,7 +1,7 @@
 examples/
 attachment/
 
-*.sh
+# temporary files
 *.aux
 *.fdb_latexmk
 *.fls
